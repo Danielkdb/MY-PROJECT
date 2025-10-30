@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STASC E-Library</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#library">Library</a></li>
+            <li><a href="#upload">Upload Book</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <div class="notification-bell" onclick="toggleNotifications()">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge" id="notificationBadge">3</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button onclick="clearAllNotifications()" style="background: none; border: none; color: #667eea; cursor: pointer; font-weight: 600;">Clear All</button>
+        </div>
+        <div id="notificationList"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="books-illustration">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect x='50' y='80' width='80' height='180' fill='%23c49b7a' rx='5'/%3E%3Crect x='140' y='50' width='90' height='210' fill='%232d7a5a' rx='5'/%3E%3Crect x='240' y='70' width='85' height='190' fill='%238b9dc3' rx='5'/%3E%3Crect x='335' y='60' width='50' height='200' fill='%23456789' rx='5'/%3E%3Ccircle cx='380' cy='80' r='15' fill='%23ffd700'/%3E%3C/svg%3E" alt="Books">
+        </div>
+
+        <h1>STASC</h1>
+        <h2>E-LIBRARY</h2>
+        <p class="tagline">Growing In Knowledge, Rooted In Christ.</p>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" id="searchInput" placeholder="Search author, title, or topic...">
+            <button class="search-btn" onclick="searchBooks()">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank" class="facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/" target="_blank" class="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://t.me/" target="_blank" class="telegram">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <h2 class="section-title">CATEGORIES</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('purpose')">
+                <div class="category-icon">🌍</div>
+                <h3>Purpose</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('prayer')">
+                <div class="category-icon">🔥</div>
+                <h3>Spiritual/Prayer</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('relationship')">
+                <div class="category-icon">❤️</div>
+                <h3>Relationship/Marriage</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('faith')">
+                <div class="category-icon">🙏</div>
+                <h3>Faith</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('academics')">
+                <div class="category-icon">📚</div>
+                <h3>Academics</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section" id="library">
+        <h2 class="section-title">RECOMMENDED BOOKS</h2>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCategory('all')">All Books</button>
+            <button class="filter-btn" onclick="filterCategory('purpose')">Purpose</button>
+            <button class="filter-btn" onclick="filterCategory('prayer')">Spiritual/Prayer</button>
+            <button class="filter-btn" onclick="filterCategory('relationship')">Relationship/Marriage</button>
+            <button class="filter-btn" onclick="filterCategory('faith')">Faith</button>
+            <button class="filter-btn" onclick="filterCategory('academics')">Academics</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload">
+        <h2><i class="fas fa-cloud-upload-alt"></i> Submit a New Book</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">E-Librarians: Use this form to submit books for review and approval</p>
+        
+        <div style="background: #f0f4ff; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+            <h3 style="color: #667eea; margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> Submission Process</h3>
+            <ol style="color: #666; line-height: 1.8;">
+                <li>Fill out the form below with book details</li>
+                <li>Upload book cover and PDF file to your Google Drive</li>
+                <li>Make sure files are set to "Anyone with the link can view"</li>
+                <li>Paste the Google Drive links in the form</li>
+                <li>Submit for admin review</li>
+                <li>Approved books will appear in the library and users will be notified</li>
+            </ol>
+        </div>
+
+        <form id="uploadForm" onsubmit="submitBookForm(event)">
+            <div class="form-group">
+                <label for="bookTitle">Book Title *</label>
+                <input type="text" id="bookTitle" required placeholder="e.g., The Purpose Driven Life">
+            </div>
+            
+            <div class="form-group">
+                <label for="bookAuthor">Author *</label>
+                <input type="text" id="bookAuthor" required placeholder="e.g., Rick Warren">
+            </div>
+            
+            <div class="form-group">
+                <label for="bookCategory">Category *</label>
+                <select id="bookCategory" required>
+                    <option value="">Select a category</option>
+                    <option value="purpose">Purpose</option>
+                    <option value="prayer">Spiritual/Prayer</option>
+                    <option value="relationship">Relationship/Marriage</option>
+                    <option value="faith">Faith</option>
+                    <option value="academics">Academics</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="bookDescription">Description *</label>
+                <textarea id="bookDescription" rows="4" required placeholder="Brief description of the book..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="bookCoverLink">Book Cover Image Link (Google Drive) *</label>
+                <input type="url" id="bookCoverLink" required placeholder="https://drive.google.com/file/d/...">
+                <small style="color: #666;">Upload image to Google Drive, set to "Anyone with link", and paste link here</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="bookFileLink">Book PDF Link (Google Drive) *</label>
+                <input type="url" id="bookFileLink" required placeholder="https://drive.google.com/file/d/...">
+                <small style="color: #666;">Upload PDF to Google Drive, set to "Anyone with link", and paste link here</small>
+            </div>
+
+            <div class="form-group">
+                <label for="uploaderName">Your Name (E-Librarian) *</label>
+                <input type="text" id="uploaderName" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="uploaderEmail">Your Email *</label>
+                <input type="email" id="uploaderEmail" required placeholder="your.email@example.com">
+            </div>
+            
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> Submit for Review
+            </button>
+        </form>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border-radius: 8px; color: #856404;">
+            <strong>Note:</strong> Your submission will be reviewed by the admin before appearing in the library. You'll receive an email notification once it's approved.
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2>CONTACT US</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <strong>Email:</strong> library@stasc.edu
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <strong>Phone:</strong> +234 XXX XXX XXXX
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <strong>Address:</strong> ALL SAINTS CHAPEL, FUTO.
+            </div>
+            <div class="social-icons" style="margin-top: 30px;">
+                <a href="https://facebook.com" target="_blank" class="facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://wa.me/" target="_blank" class="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://t.me/" target="_blank" class="telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Subscription Modal -->
+    <div class="modal" id="subscriptionModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSubscriptionModal()">&times;</button>
+            <h2 style="color: #667eea; margin-bottom: 1rem;"><i class="fas fa-envelope"></i> Subscribe to Updates</h2>
+            <p style="color: #666; margin-bottom: 2rem;">Get notified when new books are added to the library!</p>
+            
+            <form onsubmit="subscribeEmail(event)">
+                <div class="form-group">
+                    <label for="subName">Your Name</label>
+                    <input type="text" id="subName" required>
+                </div>
+                <div class="form-group">
+                    <label for="subEmail">Your Email</label>
+                    <input type="email" id="subEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" required>
+                        I want to receive notifications about new books
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-bell"></i> Subscribe Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Viewer Modal -->
+    <div class="book-viewer" id="bookViewer">
+        <div class="viewer-content">
+            <button class="viewer-close" onclick="closeBookViewer()">
+                <i class="fas fa-times"></i> Close
+            </button>
+            <iframe class="viewer-iframe" id="viewerIframe" src=""></iframe>
+        </div>
+    </div>
+
+    <!-- Subscription Banner -->
+    <div class="subscription-banner" id="subscriptionBanner">
+        <button class="banner-close" onclick="closeBanner()">&times;</button>
+        <h3 style="color: #667eea; margin-bottom: 0.5rem;">📚 Stay Updated!</h3>
+        <p style="color: #666; margin-bottom: 1rem;">Subscribe to get notified about new books</p>
+        <button class="btn-submit" onclick="openSubscriptionModal()">Subscribe Now</button>
+    </div>
+
+    <!-- External JS -->
+    <script src="project.js"></script>
+</body>
+</html>
